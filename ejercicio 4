@@ -1,0 +1,25 @@
+#include <stdio.h>
+
+int main()
+{
+    int numeros[3][2];
+    int a, b;
+
+    for (a = 0; a < 3; a++) {
+        for (b = 0; b < 2; b++) {
+            printf("Numero [%d][%d]: ", a, b);
+            scanf("%d", &numeros[a][b]);
+        }
+    }
+
+    printf("Matriz ingresada:\n");
+
+    for (a = 0; a < 3; a++) {
+        for (b = 0; b < 2; b++) {
+            printf("%d ", numeros[a][b]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
