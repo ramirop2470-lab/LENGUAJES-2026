@@ -1,0 +1,65 @@
+#include <stdio.h>
+
+#define CANTIDAD 3
+#define LARGO_NOMBRE 30
+
+typedef struct {
+    char nombre[LARGO_NOMBRE];
+    int edad;
+    int anio;
+} Estudiante;
+
+void pedirDatos(Estudiante *e, const char *prefijo)
+{
+    printf("Ingrese %s nombre:\n", prefijo);
+    scanf("%29s", e->nombre);
+
+    printf("Ingrese %s edad:\n", prefijo);
+    scanf("%d", &e->edad);
+
+    printf("Ingrese %s año:\n", prefijo);
+    scanf("%d", &e->anio);
+}
+
+void mostrarDatos(const Estudiante *e, int numero)
+{
+    printf("\nAlumno %d\n", numero);
+    printf("Nombre: %s\n", e->nombre);
+    printf("Edad: %d\n", e->edad);
+    printf("Año: %d\n", e->anio);
+}
+
+void mostrarTodos(const Estudiante lista[], int total)
+{
+    int i = 0;
+    while (i < total) {
+        mostrarDatos(&lista[i], i + 1);
+        i++;
+    }
+}
+
+int main(void)
+{
+    Estudiante lista[CANTIDAD];
+    char respuesta;
+
+    for (int i = 0; i < CANTIDAD; i++) {
+        printf("\nAlumno %d\n", i + 1);
+        pedirDatos(&lista[i], "el");
+    }
+
+    mostrarTodos(lista, CANTIDAD);
+
+    for (int i = 0; i < CANTIDAD; i++) {
+        printf("\n¿Desea cambiar los datos del alumno %d (s-n)?\n", i + 1);
+        scanf(" %c", &respuesta);
+
+        if (respuesta == 's') {
+            pedirDatos(&lista[i], "el nuevo");
+        }
+    }
+
+    mostrarTodos(lista, CANTIDAD);
+
+    return 0;
+}
