@@ -1,0 +1,49 @@
+#include <stdio.h>
+
+#define MAX_NOMBRE 30
+
+typedef struct {
+    char nombre[MAX_NOMBRE];
+    int edad;
+    int anio;
+} Estudiante;
+
+Estudiante leerEstudiante(void) {
+    Estudiante e;
+
+    printf("Nombre del estudiante: ");
+    scanf("%29s", e.nombre);
+
+    printf("Edad del estudiante: ");
+    scanf("%d", &e.edad);
+
+    printf("Año que cursa: ");
+    scanf("%d", &e.anio);
+
+    return e;
+}
+
+void mostrarEstudiante(const Estudiante *e) {
+    printf("\n--- Datos del estudiante ---\n");
+    printf("Nombre: %s\n", e->nombre);
+    printf("Edad:   %d\n", e->edad);
+    printf("Año:    %d\n", e->anio);
+}
+
+int main(void) {
+    char respuesta;
+
+    do {
+        Estudiante actual = leerEstudiante();
+        mostrarEstudiante(&actual);
+
+        do {
+            printf("\n¿Desea ingresar otro estudiante? (s/n): ");
+            scanf(" %c", &respuesta);
+        } while (respuesta != 's' && respuesta != 'n');
+
+    } while (respuesta == 's');
+
+    printf("Programa finalizado.\n");
+    return 0;
+}
